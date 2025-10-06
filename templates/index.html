@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Top 50 Books - Book Recommender System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css"
+          integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        :root {
+            --primary-color: #00394d;
+            --secondary-color: #00a65a;
+            --accent-color: #ffc107;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+        }
+
+        body {
+            background-color: var(--primary-color);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background-color: var(--secondary-color);
+            border: none;
+            border-radius: 0;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-weight: bold;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand i {
+            margin-right: 10px;
+        }
+
+        .navbar-nav li a {
+            color: white !important;
+            font-weight: 500;
+            padding: 10px 15px !important;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .navbar-nav li a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .page-header {
+            background: linear-gradient(rgba(0, 57, 77, 0.8), rgba(0, 57, 77, 0.9)), url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        .book-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            height: 100%;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .book-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .book-img-container {
+            height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .book-img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+        }
+
+        .book-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .book-title {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: white;
+            line-height: 1.3;
+            height: 46px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .book-author {
+            color: #ccc;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .book-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: auto;
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+
+        .votes, .rating {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .votes i, .rating i {
+            color: var(--accent-color);
+            margin-bottom: 5px;
+        }
+
+        .votes span, .rating span {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .votes strong, .rating strong {
+            font-size: 16px;
+        }
+
+        .footer {
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 30px 0;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 20px;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .sort-options {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sort-btn {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 8px 15px;
+            margin: 0 5px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .sort-btn:hover, .sort-btn.active {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2.2rem;
+            }
+
+            .book-img-container {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .book-img-container {
+                height: 220px;
+            }
+
+            .book-stats {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .votes, .rating {
+                flex-direction: row;
+                justify-content: center;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <i class="fa fa-book"></i> My Book Recommender
+                </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+                <ul class="nav navbar-nav navbar-right">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/recommend">Recommend</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h1 class="page-title">Top 50 Books</h1>
+            <p class="page-subtitle">Discover the highest rated books based on user ratings and votes</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="sort-options">
+            <button class="sort-btn active">By Rating</button>
+            <button class="sort-btn">By Votes</button>
+            <button class="sort-btn">Alphabetical</button>
+        </div>
+
+        <div class="row">
+            {% for i in range(book_name | length) %}
+            <div class="col-md-4 col-sm-6">
+                <div class="book-card">
+                    <div class="book-img-container">
+                        <img class="book-img" src="{{ image[i] }}" alt="{{ book_name[i] }}">
+                    </div>
+                    <div class="book-info">
+                        <h4 class="book-title">{{ book_name[i] }}</h4>
+                        <p class="book-author">{{ author[i] }}</p>
+                        <div class="book-stats">
+                            <div class="votes">
+                                <i class="fa fa-thumbs-up"></i>
+                                <span>Votes</span>
+                                <strong>{{ votes[i] }}</strong>
+                            </div>
+                            <div class="rating">
+                                <i class="fa fa-star"></i>
+                                <span>Rating</span>
+                                <strong>{{ ratings[i]|round(3) }}</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+     <footer class="footer">
+        <div class="container">
+            <p>&copy; 2023 Book Recommender System. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/profile.php?id=100022005754883"><i class="fa fa-facebook"></i></a>
+                <a href=" https://x.com/rishiku86479597?t=XT0FvUqlxgOpVrDkg3ajdg&s=08 "><i class="fa fa-twitter"></i></a>
+                <a href="https://www.instagram.com/_risi.u/"><i class="fa fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/rishi-kumar-66b224237/"><i class="fa fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/js/bootstrap.min.js"></script>
+</body>
+</html>
